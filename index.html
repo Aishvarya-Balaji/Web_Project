@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Productivity and Improvement Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- login -->
+  <div id="auth-screen">
+    <div class="auth-box">
+      <div class="auth-logo">📚</div>
+      <h1 class="auth-title">StudyTrack</h1>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <div id="auth-error" class="auth-error hidden"></div>
+      <div id="auth-success" class="auth-success hidden"></div>
+
+      <!-- login form -->
+      <div id="login-form">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="Enter password" />
+        </div>
+        <button class="auth-btn" onclick="handleLogin()">Login →</button>
+      </div>
+
+      <!-- Signup Form -->
+      <div id="signup-form" class="hidden">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="signup-name" placeholder="Your name" />
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="signup-email" placeholder="you@example.com" />
+        </div>
+        <div class="input-group">
+          <label>Password <span class="hint">(min 6 characters)</span></label>
+          <input type="password" id="signup-password" placeholder="Create a password" />
+        </div>
+        <button class="auth-btn" onclick="handleSignup()">Create Account →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- app -->
+  <div id="app-screen" class="hidden">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="logo-text">📚 Student Productivity & Improvement Tracker</span>
+      </div>
+      <div class="header-right">
+        <span id="user-greeting" class="user-greeting"></span>
+        <button class="logout-btn" onclick="handleLogout()">Logout</button>
+      </div>
+    </header>
+
+    <div class="app-body">
+
+      <!-- Navigation panel -->
+      <nav class="sidebar">
+        <ul class="nav-list">
+          <li class="nav-item active" onclick="navigate('dashboard')" id="nav-dashboard">
+            <span class="nav-icon">🏠</span> Dashboard
+          </li>
+          <li class="nav-item" onclick="navigate('todo')" id="nav-todo">
+            <span class="nav-icon">✅</span> To-Do List
+          </li>
+          <li class="nav-item" onclick="navigate('marks')" id="nav-marks">
+            <span class="nav-icon">📊</span> Marks Tracker
+          </li>
+          <li class="nav-item" onclick="navigate('planner')" id="nav-planner">
+            <span class="nav-icon">📅</span> Study Calendar
+          </li>
+        </ul>
+        <div class="sidebar-footer">
+          <p>Keep it up! 💪</p>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="main-content" id="main-content">
+        <!-- Pages loading -->
+      </main>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
